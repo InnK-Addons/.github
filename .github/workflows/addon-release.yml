@@ -1,0 +1,80 @@
+name: Addon release
+
+on:
+  workflow_call:
+    inputs:
+      main:
+        type: string
+        default: ''
+      name:
+        type: string
+        default: ''
+      folders:
+        type: string
+        default: ''
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MAIN: ${{ inputs.main }}
+          NAME: ${{ inputs.name }}
+          FOLDERS: ${{ inputs.folders }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "$FOLDERS" ]; then
+            FOLDERS=$(find . -mindepth 2 -maxdepth 2 -iname '*.toc' -not -path './.*' -printf '%h\n' | sed 's#^\./##' | sort -u | tr '\n' ' ')
+          fi
+          read -ra DIRS <<< "$FOLDERS"
+          if [ "${#DIRS[@]}" -eq 0 ]; then
+            echo "::error::No addon folders found: expected <Addon>/<Addon>.toc in the repository root"
+            exit 1
+          fi
+          for DIR in "${DIRS[@]}"; do
+            if [ ! -d "$DIR" ]; then
+              echo "::error::Folder '$DIR' does not exist"
+              exit 1
+            fi
+          done
+
+          if [ -z "$MAIN" ]; then
+            if [ "${#DIRS[@]}" -ne 1 ]; then
+              echo "::error::Several addon folders (${DIRS[*]}): set the 'main' input"
+              exit 1
+            fi
+            MAIN="${DIRS[0]}"
+          fi
+
+          TOC=$(find "$MAIN" -maxdepth 1 -iname "$MAIN.toc" -print -quit)
+          if [ -z "$TOC" ]; then
+            echo "::error::No $MAIN/$MAIN.toc"
+            exit 1
+          fi
+
+          VERSION=$(grep -i -m1 '^## *Version:' "$TOC" | sed 's/^[^:]*: *//' | tr -d '\r' | xargs | sed 's/^[vV]//' || true)
+          if [ -z "$VERSION" ]; then
+            echo "::error::No '## Version:' in $TOC"
+            exit 1
+          fi
+          NAME="${NAME:-$MAIN}"
+          echo "Addon: $NAME, version: $VERSION, folders: ${DIRS[*]}"
+
+          for TAG in "v$VERSION" "$VERSION"; do
+            if gh release view "$TAG" > /dev/null 2>&1; then
+              echo "Release $TAG already exists, nothing to do"
+              exit 0
+            fi
+          done
+
+          git archive --format=zip -9 -o "$NAME-v$VERSION.zip" HEAD "${DIRS[@]}"
+          cp "$NAME-v$VERSION.zip" "$NAME-latest.zip"
+          gh release create "v$VERSION" "$NAME-v$VERSION.zip" "$NAME-latest.zip" --title "Release v$VERSION" --generate-notes --target "$GITHUB_SHA"
