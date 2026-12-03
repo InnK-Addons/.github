@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://discord.gg/wRPF8CCpNV"><img src="https://img.shields.io/badge/Discord-InnK_Addons-b46bff?style=for-the-badge&logo=discord&logoColor=white&labelColor=10061f" alt="Discord"></a>
+  <a href="https://discord.gg/innk"><img src="https://img.shields.io/badge/Discord-InnK_Addons-b46bff?style=for-the-badge&logo=discord&logoColor=white&labelColor=10061f" alt="Discord"></a>
   <img src="https://img.shields.io/badge/Sirus-3.3.5a-b46bff?style=for-the-badge&labelColor=10061f" alt="Sirus 3.3.5a">
 </p>
 
