@@ -14,6 +14,7 @@
 - **[ElvUI Reborn](https://github.com/InnK-Addons/ElvUI-Sirus-Reborn)** — полная замена интерфейса для Sirus Reborn
 - **[ElvUI AddOnSkins](https://github.com/InnK-Addons/ElvUI_AddOnSkins)** — скины аддонов в стиле ElvUI
 - **[ElvUI DmgAtNameplates](https://github.com/InnK-Addons/ElvUI_DmgAtNameplates)** — урон и события над полосками здоровья
+- **[ElvUI SwingBar](https://github.com/InnK-Addons/ElvUI_SwingBar)** — полоса замаха оружия под рамкой игрока
 - **[ElvUI WindTools](https://github.com/InnK-Addons/ElvUI_WindTools)** — улучшения и гибкие настройки для ElvUI
 - **[MerfinUI](https://github.com/InnK-Addons/MerfinUI)** — готовая сборка интерфейса от Merfin
 - **[AdiBags](https://github.com/InnK-Addons/AdiBags-for-Sirus)** — сумки с автосортировкой по категориям
