@@ -34,5 +34,5 @@
 
 - **[Binder](https://github.com/InnK-Addons/Binder)** — профили привязок клавиш
 - **[Bugsworth](https://github.com/InnK-Addons/Bugsworth-Sirus)** — перехват и просмотр ошибок Lua
-- **[InnK Libs](https://github.com/InnK-Addons/InnK-Libs)** — общие библиотеки для всех аддонов
+- **[InnK Libs](https://github.com/InnK-Addons/InnK-Libs)** — общие библиотеки для аддонов · [3.3.5a](https://github.com/InnK-Addons/InnK-Libs/tree/main) · [Reborn](https://github.com/InnK-Addons/InnK-Libs/tree/reborn)
 - **[WIM](https://github.com/InnK-Addons/Wim)** — личные сообщения в отдельных окнах
