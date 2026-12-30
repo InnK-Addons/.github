@@ -5,13 +5,27 @@
 | Ветка | client | Пример тега | Имена архивов InnK Libs |
 | --- | --- | --- | --- |
 | `main` | `335` | `v1.4.1` | `InnK-Libs-v1.4.1.zip`, `InnK-Libs-latest.zip` |
-| `reborn` | `reborn` | `reborn-v0.2.0` | `InnK-Libs-reborn-v0.2.0.zip`, `InnK-Libs-reborn-latest.zip` |
+| `reborn` | `reborn` | `reborn-v0.3.0` | `InnK-Libs-reborn-v0.3.0.zip`, `InnK-Libs-reborn-latest.zip` |
+
+### Постоянная ссылка для форума
+
+Для Reborn указывайте в поле «Внешний URL-адрес для загрузки» адрес вида `https://github.com/InnK-Addons/<репозиторий>/releases/download/reborn-latest/<имя>-reborn-latest.zip`.
+
+| Аддон | Всегда последняя опубликованная сборка Reborn |
+| --- | --- |
+| Details! | [Details-reborn-latest.zip](https://github.com/InnK-Addons/Details_Sirus/releases/download/reborn-latest/Details-reborn-latest.zip) |
+| !InnK-Libs | [InnK-Libs-reborn-latest.zip](https://github.com/InnK-Addons/InnK-Libs/releases/download/reborn-latest/InnK-Libs-reborn-latest.zip) |
+| WeakAuras | [WeakAuras-reborn-latest.zip](https://github.com/InnK-Addons/WeakAuras-Sirus.su/releases/download/reborn-latest/WeakAuras-reborn-latest.zip) |
+
+Тег `reborn-latest` указывает на тот же коммит, что и выбранная версия. У этого выпуска всегда установлен признак **Pre-release**. Вручную назначайте **Latest** только номерному выпуску. Отдельный тег позволяет использовать адрес на форуме и до перехода на Reborn, и после него. [Иконки для оформления темы](../icons/README.md).
+
+После сборки общий процесс выбирает последний опубликованный `reborn-v…` по времени публикации. Он проверяет размер и SHA-256 номерного архива, затем обновляет ZIP постоянного выпуска. При повторном запуске для той же версии совпадающий файл сохраняется. Если публикация уже прошла, а синхронизация прервалась, запустите **Release** для ветки `reborn` ещё раз. Для обновляемого выпуска требуется возможность изменять опубликованные файлы.
 
 ### Подключение аддона
 
 1. Добавьте в `banners` плашки `<репозиторий>.webp` и `<репозиторий>-Reborn.webp`. Проверьте обе шапки README. В профиле организации дайте ссылки на ветки одного проекта.
 2. Установите в обеих ветках [workflow InnK Libs](https://github.com/InnK-Addons/InnK-Libs/blob/main/.github/workflows/release.yml). Замените значение `name` на имя архива без версии. У аддона с несколькими модулями укажите `main` с именем основной папки. При необходимости задайте `folders` со списком папок через пробел.
-3. Проверьте состав ZIP и раздел `## <версия>` в `CHANGELOG.md` каждой ветки. Выпуск запускается при изменении TOC. Для первого выпуска с уже готовым TOC запустите **Actions → Release → Run workflow** и выберите нужную ветку. Повторный запуск с опубликованной версией пропускает выпуск.
+3. Проверьте состав ZIP и раздел `## <версия>` в `CHANGELOG.md` каждой ветки. Выпуск запускается при изменении TOC. Для первого выпуска с уже готовым TOC запустите **Actions → Release → Run workflow** и выберите нужную ветку. При повторном запуске с опубликованной версией номерной выпуск сохраняется, а для Reborn проверяется постоянная ссылка.
 4. В каталоге лаунчера укажите одинаковый идентификатор аддона для обеих редакций. У версии Reborn укажите ветку `reborn`, URL её TOC и шаблон `releases/download/reborn-v{version}/<имя>-reborn-v{version}.zip`. Добавляйте только совместимые зависимости. Проверьте установку каждой версии и переключение между ними.
 
 ### Статус выпуска

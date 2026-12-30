@@ -26,6 +26,18 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Load Reborn release tools
+        if: inputs.client == 'reborn'
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: .innk-release
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            banners
+
       - name: Build and publish
         env:
           GH_TOKEN: ${{ github.token }}
@@ -99,14 +111,13 @@ jobs:
                 echo "::error::Release $EXISTING is still a draft. Check its files before publishing."
                 exit 1
               fi
-              echo "Release $EXISTING already exists, nothing to do"
+              echo "Keeping existing release $EXISTING"
               exit 0
             fi
           done
 
           OPTIONS=(--title "Release v$VERSION" --generate-notes)
           if [ -n "$CLIENT" ]; then
-            # Only promoting a Reborn release to Latest ends the preview period.
             if ! CURRENT=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name); then
               COUNT=$(gh release list --exclude-drafts --exclude-pre-releases --limit 1 --json tagName --jq length)
               if [ "$COUNT" != 0 ]; then
@@ -120,9 +131,17 @@ jobs:
             LATEST=false
             if [ "$CLIENT" = "$ACTIVE" ]; then LATEST=true; fi
             BANNER="${GITHUB_REPOSITORY#*/}"
-            if [ "$CLIENT" = reborn ]; then BANNER+="-Reborn"; fi
-            NOTES="![$NAME · $LABEL](https://raw.githubusercontent.com/InnK-Addons/.github/main/banners/$BANNER.webp)"
-            NOTES+=$'\n\n'"**Sirus $LABEL** · \`$PREFIX-v$VERSION.zip\`"
+            NOTES=""
+            if [ "$CLIENT" = reborn ] && [ -f ".innk-release/banners/$BANNER-Reborn.webp" ]; then
+              BANNER+="-Reborn"
+            fi
+            if [ "$CLIENT" != reborn ] || [ -f ".innk-release/banners/$BANNER.webp" ]; then
+              NOTES="![$NAME · $LABEL](https://raw.githubusercontent.com/InnK-Addons/.github/main/banners/$BANNER.webp)"$'\n\n'
+            fi
+            NOTES+="**Sirus $LABEL** · \`$PREFIX-v$VERSION.zip\`"
+            if [ "$CLIENT" = reborn ]; then
+              NOTES+=$'\n\n'"[Скачать последнюю сборку Reborn](https://github.com/$GITHUB_REPOSITORY/releases/download/reborn-latest/$PREFIX-latest.zip)"
+            fi
             if [ -f CHANGELOG.md ]; then
               CHANGES=$(awk -v v="$VERSION" '{sub(/\r$/, "")} /^## / {if (found) exit; found=($0=="## " v); next} found {print}' CHANGELOG.md)
               if [ -n "$CHANGES" ]; then NOTES+=$'\n'"$CHANGES"; fi
@@ -138,3 +157,9 @@ jobs:
           git archive --format=zip -9 -o "$ZIP" HEAD -- "${DIRS[@]}"
           cp "$ZIP" "$ALIAS"
           gh release create "$TAG" "$ZIP" "$ALIAS" --target "$GITHUB_SHA" "${OPTIONS[@]}"
+
+      - name: Sync permanent Reborn download
+        if: inputs.client == 'reborn'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I .innk-release/scripts/reborn_latest.py
