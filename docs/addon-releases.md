@@ -1,37 +1,20 @@
-# Выпуски для 3.3.5a и Reborn
+# Аддоны для Sirus 3.3.5a и Reborn
 
-Один репозиторий может выпускать две сборки с независимой нумерацией. Номер берётся из строки `## Version` основного файла TOC в выбранной ветке. У проектов без параметра `client` остаётся прежняя схема публикации.
+Выберите свой клиент в таблице. Каждая ссылка ведёт на последнюю сборку аддона для этого клиента.
 
-| Ветка | client | Пример тега | Имена архивов InnK Libs |
-| --- | --- | --- | --- |
-| `main` | `335` | `v1.4.1` | `InnK-Libs-v1.4.1.zip`, `InnK-Libs-latest.zip` |
-| `reborn` | `reborn` | `reborn-v0.3.0` | `InnK-Libs-reborn-v0.3.0.zip`, `InnK-Libs-reborn-latest.zip` |
+| Аддон | Sirus 3.3.5a | Sirus Reborn |
+| --- | --- | --- |
+| Details! | [Скачать для 3.3.5a](https://github.com/InnK-Addons/Details_Sirus/releases/latest/download/Details-latest.zip) | [Скачать для Reborn](https://github.com/InnK-Addons/Details_Sirus/releases/download/reborn-latest/Details-reborn-latest.zip) |
+| ElvUI | [Скачать для 3.3.5a](https://github.com/InnK-Addons/ElvUI-for-Sirus/releases/latest/download/ElvUI-latest.zip) | [Скачать для Reborn](https://github.com/InnK-Addons/ElvUI-for-Sirus/releases/download/reborn-latest/ElvUI-reborn-latest.zip) |
+| InnK Libs | [Скачать для 3.3.5a](https://github.com/InnK-Addons/InnK-Libs/releases/latest/download/InnK-Libs-latest.zip) | [Скачать для Reborn](https://github.com/InnK-Addons/InnK-Libs/releases/download/reborn-latest/InnK-Libs-reborn-latest.zip) |
+| WeakAuras | [Скачать для 3.3.5a](https://github.com/InnK-Addons/WeakAuras-Sirus.su/releases/latest/download/WeakAuras2.zip) | [Скачать для Reborn](https://github.com/InnK-Addons/WeakAuras-Sirus.su/releases/download/reborn-latest/WeakAuras-reborn-latest.zip) |
 
-### Постоянная ссылка для форума
+## Установка
 
-Для Reborn указывайте в поле «Внешний URL-адрес для загрузки» адрес вида `https://github.com/InnK-Addons/<репозиторий>/releases/download/reborn-latest/<имя>-reborn-latest.zip`.
+1. Закройте игру и скачайте ZIP для своего клиента. Для ElvUI также скачайте InnK Libs из того же столбца.
+2. Распакуйте архивы в папку `Interface\AddOns` этого клиента. Папки аддонов должны лежать прямо в `AddOns`.
+3. Запустите игру и включите аддоны в списке модификаций на экране выбора персонажа.
 
-| Аддон | Всегда последняя опубликованная сборка Reborn |
-| --- | --- |
-| Details! | [Details-reborn-latest.zip](https://github.com/InnK-Addons/Details_Sirus/releases/download/reborn-latest/Details-reborn-latest.zip) |
-| !InnK-Libs | [InnK-Libs-reborn-latest.zip](https://github.com/InnK-Addons/InnK-Libs/releases/download/reborn-latest/InnK-Libs-reborn-latest.zip) |
-| WeakAuras | [WeakAuras-reborn-latest.zip](https://github.com/InnK-Addons/WeakAuras-Sirus.su/releases/download/reborn-latest/WeakAuras-reborn-latest.zip) |
+Если установлены оба клиента, обновляйте аддоны в каждом из них отдельно.
 
-Тег `reborn-latest` указывает на тот же коммит, что и выбранная версия. У этого выпуска всегда установлен признак **Pre-release**. Вручную назначайте **Latest** только номерному выпуску. Отдельный тег позволяет использовать адрес на форуме и до перехода на Reborn, и после него. [Иконки для оформления темы](../icons/README.md).
-
-После сборки общий процесс выбирает последний опубликованный `reborn-v…` по времени публикации. Он проверяет размер и SHA-256 номерного архива, затем обновляет ZIP постоянного выпуска. При повторном запуске для той же версии совпадающий файл сохраняется. Если публикация уже прошла, а синхронизация прервалась, запустите **Release** для ветки `reborn` ещё раз. Для обновляемого выпуска требуется возможность изменять опубликованные файлы.
-
-### Подключение аддона
-
-1. Добавьте в `banners` плашки `<репозиторий>.webp` и `<репозиторий>-Reborn.webp`. Проверьте обе шапки README. В профиле организации дайте ссылки на ветки одного проекта.
-2. Установите в обеих ветках [workflow InnK Libs](https://github.com/InnK-Addons/InnK-Libs/blob/main/.github/workflows/release.yml). Замените значение `name` на имя архива без версии. У аддона с несколькими модулями укажите `main` с именем основной папки. При необходимости задайте `folders` со списком папок через пробел.
-3. Проверьте состав ZIP и раздел `## <версия>` в `CHANGELOG.md` каждой ветки. Выпуск запускается при изменении TOC. Для первого выпуска с уже готовым TOC запустите **Actions → Release → Run workflow** и выберите нужную ветку. При повторном запуске с опубликованной версией номерной выпуск сохраняется, а для Reborn проверяется постоянная ссылка.
-4. В каталоге лаунчера укажите одинаковый идентификатор аддона для обеих редакций. У версии Reborn укажите ветку `reborn`, URL её TOC и шаблон `releases/download/reborn-v{version}/<имя>-reborn-v{version}.zip`. Добавляйте только совместимые зависимости. Проверьте установку каждой версии и переключение между ними.
-
-### Статус выпуска
-
-Пока **Latest** принадлежит 3.3.5a, сборки Reborn получают **Pre-release**. В общей ленте Discord бот публикует карточку каждой такой сборки с пометкой **Reborn · Pre-release** и ссылкой на архив. При переводе сборки в стабильный выпуск появится отдельное уведомление. Черновики в ленту не попадают.
-
-При недоступности GitHub сборка останавливается, если нельзя установить текущую основную редакцию.
-
-Переход выполняется вручную. Сначала проверьте установку выбранного архива Reborn и убедитесь, что бот уже увидел предварительный выпуск. Затем в настройках выпуска снимите **Pre-release**, включите **Set as latest release** и сохраните. Проверьте ссылку `releases/latest`, карточку в Discord и загрузку для обоих клиентов. Следующие сборки Reborn будут обычными релизами. Выпуски 3.3.5a сохранят свои теги и больше не будут получать **Latest**. Переключение не меняет основную ветку репозитория и не удаляет архивы.
+[Помощь и сообщения об ошибках в Discord](https://discord.gg/innk)
